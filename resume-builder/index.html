@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ResumeCraft Pro — Advanced Resume Builder</title>
+<style>
+:root{--p:#4f46e5;--s:#7c3aed;--ink:#172033;--muted:#64748b;--line:#e2e8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;color:var(--ink);background:#f3f6fb}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 5% 5%,#dbeafe 0,transparent 28%),radial-gradient(circle at 95% 15%,#ede9fe 0,transparent 30%),linear-gradient(135deg,#f8fafc,#eef2ff)}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1280px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:10px;align-items:center}.logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:white;font-weight:900;background:linear-gradient(135deg,var(--p),var(--s))}.brand b{font-size:19px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.hero{max-width:1280px;margin:25px auto 12px;padding:0 20px}.hero h1{font-size:32px}.hero p{color:var(--muted);margin-top:6px}
+.layout{max-width:1280px;margin:auto;padding:0 20px 35px;display:grid;grid-template-columns:420px 1fr;gap:22px}
+.panel{background:rgba(255,255,255,.91);border:1px solid rgba(255,255,255,.8);border-radius:22px;padding:20px;box-shadow:0 18px 55px rgba(15,23,42,.09)}
+.title{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.title h2{font-size:18px}.title span{font-size:11px;color:var(--muted)}
+.section{border-top:1px solid var(--line);padding-top:16px;margin-top:17px}.section h3{font-size:14px;margin-bottom:10px}
+label{display:block;font-size:11px;font-weight:800;color:#475569;text-transform:uppercase;margin:10px 0 5px;letter-spacing:.4px}
+input,textarea,select{width:100%;padding:11px 12px;border:1px solid #d8e0e9;border-radius:10px;background:#fff;outline:0;font-size:14px}input:focus,textarea:focus,select:focus{border-color:var(--p);box-shadow:0 0 0 4px #4f46e514}textarea{min-height:78px;resize:vertical}
+.photo{text-align:center}.photo img{display:none;width:95px;height:95px;object-fit:cover;border-radius:50%;border:4px solid white;box-shadow:0 8px 25px #0002;margin:auto}.upload{display:inline-block;margin-top:8px;background:#eef2ff;color:#4338ca;border-radius:10px;padding:9px 12px;font-size:12px;font-weight:800;cursor:pointer}.upload input{display:none}
+.entry{position:relative;border:1px solid #e1e7ef;border-radius:13px;padding:13px;margin-bottom:10px;background:#fbfdff}.remove{position:absolute;right:9px;top:9px;border:0;background:#fee2e2;color:#b91c1c;border-radius:7px;padding:4px 8px;cursor:pointer}
+.btn{border:0;border-radius:10px;padding:10px 13px;font-weight:800;cursor:pointer}.add{background:#ecfdf5;color:#15803d}.save{background:linear-gradient(135deg,var(--p),var(--s));color:#fff}.clear{background:#fff1f2;color:#be123c}.dark{background:#111827;color:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.templates{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:16px}.templates button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 3px;font-size:10px;font-weight:800;cursor:pointer}.templates button.active{background:#111827;color:#fff}
+.preview-actions{display:flex;gap:8px;margin-bottom:12px}.preview-actions button{flex:1}.pdf{width:100%;margin-top:12px;font-size:15px;padding:13px}
+.resume{width:100%;max-width:794px;min-height:1123px;margin:auto;background:#fff;box-shadow:0 18px 50px #0f172a20;overflow:hidden}.head{padding:42px;color:#fff;background:linear-gradient(135deg,#4f46e5,#7c3aed);display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}.head img{display:none;width:105px;height:105px;object-fit:cover;border-radius:18px;border:4px solid #fff}.head h1{font-size:34px}.head h4{font-size:15px;font-weight:500;margin-top:4px;opacity:.9}.contact{font-size:11px;margin-top:11px;line-height:1.7}.body{padding:35px 42px}.rsec{margin-bottom:23px}.rsec h2{font-size:14px;letter-spacing:1.2px;color:#4f46e5;border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:10px}.rsec p{font-size:12px;line-height:1.7;color:#334155}.ritem{margin-bottom:14px}.ritem h3{font-size:14px}.ritem small{font-size:10px;color:#64748b}.skills{display:flex;flex-wrap:wrap;gap:8px}.skill{min-width:130px}.skill b{font-size:11px}.bar{height:6px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:#4f46e5}
+.t2 .head{background:#fff;color:#111827;border-bottom:5px solid #111827}.t2 .head img{border-color:#111827}.t2 .rsec h2{color:#111827}
+.t3 .head{background:#111827}.t3 .rsec h2{color:#111827}
+.t4 .head{background:linear-gradient(135deg,#047857,#10b981)}.t4 .rsec h2{color:#047857}
+.t5 .head{background:linear-gradient(135deg,#be185d,#9333ea)}.t5 .rsec h2{color:#9333ea}
+.t6 .head{background:#0f766e}.t6 .rsec h2{color:#0f766e}
+.t7 .head{background:#1d4ed8}.t7 .rsec h2{color:#1d4ed8}
+.t8 .head{background:#334155}.t8 .rsec h2{color:#334155}
+.t9 .head{background:#b45309}.t9 .rsec h2{color:#b45309}
+.t10 .head{background:#0f172a}.t10 .rsec h2{color:#0f172a}
+.fullscreen{position:fixed;inset:0;z-index:50;background:#111827ee;padding:20px;display:none;overflow:auto}.fullscreen .resume{margin:10px auto}.close{position:fixed;right:20px;top:15px;background:#fff;color:#111;padding:10px 15px;border:0;border-radius:10px;font-weight:800;z-index:51}
+@media(max-width:980px){.layout{grid-template-columns:1fr}.resume{max-width:100%}}
+@media(max-width:600px){.hero h1{font-size:26px}.layout{padding:0 12px}.hero{padding:0 12px}.head{padding:28px 20px;grid-template-columns:1fr;text-align:center}.head img{margin:auto}.head h1{font-size:27px}.body{padding:25px 20px}.grid3{grid-template-columns:1fr 1fr}}
+@media print{body{background:#fff}.top,.hero,.form,.tools,.pdf,.fullscreen,.no-print{display:none!important}.layout{display:block;padding:0}.panel{box-shadow:none;border:0;padding:0}.resume{box-shadow:none;max-width:none;min-height:auto}.head{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+.customize{display:grid;grid-template-columns:1fr 1fr;gap:8px}.color-row{display:flex;gap:8px;align-items:center}.color-row input{height:42px;padding:3px}
+.extra-entry{border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin-bottom:10px;background:#fbfdff}
+.data-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.file-import{display:none}
+@media(max-width:600px){.customize{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="topin">
+<div class="brand"><div class="logo">CV</div><div><b>ResumeCraft Pro</b><small>Advanced Resume Builder</small></div></div>
+<div style="font-size:12px;color:#64748b">Free • Auto Save • A4 PDF</div>
+</div></div>
+
+<div class="hero"><h1>Create Your Professional Resume</h1><p>Choose a template, enter your details and download a clean A4 resume.</p></div>
+
+<div class="layout">
+<div class="panel form">
+<div class="title"><h2>Resume Details</h2><span>Live Preview</span></div>
+
+<div class="photo">
+<img id="photoPreview">
+<label class="upload">📷 Upload Photo<input id="photo" type="file" accept="image/*"></label>
+</div>
+
+<div class="section" style="border-top:0;margin-top:8px;padding-top:0">
+<h3>👤 Personal Information</h3>
+<label>Full Name</label><input id="name" placeholder="Rahul Sharma">
+<label>Job Title</label><input id="job" placeholder="Full Stack Developer">
+<label>Email</label><input id="email" placeholder="rahul@example.com">
+<label>Phone</label><input id="phone" placeholder="+91 9876543210">
+<label>Location</label><input id="location" placeholder="Pune, Maharashtra">
+<label>Professional Summary</label><textarea id="summary" placeholder="Write a strong professional summary..."></textarea>
+</div>
+
+<div class="section"><h3>🔗 Online Profiles</h3>
+<label>LinkedIn</label><input id="linkedin" placeholder="linkedin.com/in/yourname">
+<label>GitHub</label><input id="github" placeholder="github.com/yourname">
+<label>Portfolio</label><input id="portfolio" placeholder="yourwebsite.com">
+</div>
+
+<div class="section"><h3>🎓 Education</h3>
+<div id="education"><div class="entry">
+<button class="remove" onclick="removeBox(this)">×</button>
+<label>Degree / Course</label><input class="degree" placeholder="B.Sc Computer Science">
+<label>College / School</label><input class="college" placeholder="ABC College">
+<div class="grid2"><div><label>Year</label><input class="year" placeholder="2025"></div><div><label>Grade</label><input class="grade" placeholder="8.5 CGPA"></div></div>
+<label>Details</label><textarea class="edetails" placeholder="Relevant details"></textarea>
+</div></div>
+<button class="btn add" onclick="addEducation()">+ Add Education</button>
+</div>
+
+<div class="section"><h3>💼 Work Experience</h3>
+<div id="experience"><div class="entry">
+<button class="remove" onclick="removeBox(this)">×</button>
+<label>Position</label><input class="position" placeholder="Web Developer">
+<label>Company</label><input class="company" placeholder="ABC Technologies">
+<div class="grid2"><div><label>Duration</label><input class="duration" placeholder="2023 - 2025"></div><div><label>Location</label><input class="workloc" placeholder="Pune"></div></div>
+<label>Description</label><textarea class="wdetails" placeholder="Responsibilities and achievements"></textarea>
+</div></div>
+<button class="btn add" onclick="addExperience()">+ Add Experience</button>
+</div>
+
+
+<div class="section"><h3>🎨 Design Customization</h3>
+<div class="customize">
+<div><label>Accent Color</label><div class="color-row"><input id="accent" type="color" value="#4f46e5"><input id="fontSize" type="range" min="11" max="16" value="12"></div></div>
+<div><label>Font</label><select id="font"><option value="Arial">Arial</option><option value="Georgia">Georgia</option><option value="Verdana">Verdana</option><option value="Trebuchet MS">Trebuchet MS</option><option value="Times New Roman">Times New Roman</option></select></div>
+</div></div>
+
+<div class="section"><h3>🚀 Extra Sections</h3>
+<div id="extras">
+<div class="extra-entry"><label>Projects</label><textarea class="extraText" data-title="PROJECTS" placeholder="Project name — description"></textarea></div>
+<div class="extra-entry"><label>Achievements</label><textarea class="extraText" data-title="ACHIEVEMENTS" placeholder="Awards, achievements..."></textarea></div>
+<div class="extra-entry"><label>Hobbies / Interests</label><textarea class="extraText" data-title="HOBBIES & INTERESTS" placeholder="Photography, Reading, Travel..."></textarea></div>
+</div></div>
+
+<div class="section"><h3>📦 Resume Data</h3>
+<div class="data-actions">
+<button class="btn dark" onclick="exportData()">⬇ Export JSON</button>
+<label class="btn add" style="text-align:center;cursor:pointer">⬆ Import JSON<input class="file-import" id="importFile" type="file" accept=".json"></label>
+</div></div>
+<div class="section"><h3>⭐ Skills</h3>
+<p style="font-size:11px;color:#64748b;margin-bottom:8px">Add skill and percentage separated by colon. Example: JavaScript:90, HTML:95</p>
+<input id="skills" placeholder="HTML:95, CSS:90, JavaScript:85, Python:75">
+<label>Languages</label><input id="languages" placeholder="English, Hindi, Marathi">
+<label>Certifications</label><textarea id="certifications" placeholder="Google Certificate, Web Development Certificate"></textarea>
+</div>
+
+<div class="section">
+<div class="grid2"><button class="btn clear" onclick="clearAll()">🗑 Clear</button><button class="btn save" onclick="saveData();alert('Resume saved!')">💾 Save</button></div>
+</div>
+</div>
+
+<div class="panel">
+<div class="title tools"><h2>🎨 Choose Template</h2><span>10 Designs</span></div>
+<div class="templates tools">
+<button class="active" onclick="setTemplate(1,this)">Modern</button><button onclick="setTemplate(2,this)">Classic</button><button onclick="setTemplate(3,this)">Dark</button><button onclick="setTemplate(4,this)">Green</button><button onclick="setTemplate(5,this)">Creative</button>
+<button onclick="setTemplate(6,this)">Teal</button><button onclick="setTemplate(7,this)">Blue</button><button onclick="setTemplate(8,this)">Slate</button><button onclick="setTemplate(9,this)">Gold</button><button onclick="setTemplate(10,this)">Executive</button>
+</div>
+<div class="preview-actions no-print"><button class="btn dark" onclick="openFull()">⛶ Full Preview</button><button class="btn save" onclick="window.print()">📥 A4 PDF</button></div>
+
+<div id="resume" class="resume t1">
+<div class="head"><img id="rPhoto"><div>
+<h1 id="rName">Your Name</h1><h4 id="rJob">Professional Title</h4>
+<div class="contact"><span id="rEmail">email@example.com</span> • <span id="rPhone">+91 0000000000</span> • <span id="rLocation">Location</span><br><span id="rLinks"></span></div>
+</div></div>
+<div class="body">
+<div class="rsec"><h2>PROFILE</h2><p id="rSummary">Your professional summary will appear here.</p></div>
+<div class="rsec"><h2>EDUCATION</h2><div id="rEducation"><p>Education details</p></div></div>
+<div class="rsec"><h2>EXPERIENCE</h2><div id="rExperience"><p>Work experience</p></div></div>
+<div class="rsec"><h2>SKILLS</h2><div id="rSkills" class="skills"></div></div>
+<div class="rsec"><h2>LANGUAGES</h2><p id="rLanguages">Languages</p></div>
+<div class="rsec"><h2>CERTIFICATIONS</h2><p id="rCertifications">Certifications</p></div>
+<div id="rExtras"></div>
+</div>
+</div>
+<button class="btn pdf dark no-print" onclick="window.print()">📄 Download / Save as PDF</button>
+</div>
+</div>
+
+<div id="fullscreen" class="fullscreen"><button class="close" onclick="closeFull()">✕ Close</button><div id="fullTarget"></div></div>
+
+<script>
+const fields=["name","job","email","phone","location","summary","linkedin","github","portfolio","skills","languages","certifications"];
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]))}
+function saveData(){
+let d={};fields.forEach(id=>d[id]=document.getElementById(id).value);
+d.education=[...document.querySelectorAll("#education .entry")].map(b=>({degree:b.querySelector(".degree")?.value||"",college:b.querySelector(".college")?.value||"",year:b.querySelector(".year")?.value||"",grade:b.querySelector(".grade")?.value||"",details:b.querySelector(".edetails")?.value||""}));
+d.experience=[...document.querySelectorAll("#experience .entry")].map(b=>({position:b.querySelector(".position")?.value||"",company:b.querySelector(".company")?.value||"",duration:b.querySelector(".duration")?.value||"",workloc:b.querySelector(".workloc")?.value||"",details:b.querySelector(".wdetails")?.value||""}));
+localStorage.setItem("advancedResumeData",JSON.stringify(d));localStorage.setItem("resumeTemplate",document.getElementById("resume").className.match(/t(\d+)/)?.[1]||1);
+}
+function loadData(){
+let raw=localStorage.getItem("advancedResumeData");if(!raw)return;let d=JSON.parse(raw);
+fields.forEach(id=>{if(d[id]!=null)document.getElementById(id).value=d[id]});
+if(d.education?.length){document.getElementById("education").innerHTML="";d.education.forEach(x=>{addEducation();let b=[...document.querySelectorAll("#education .entry")].pop();b.querySelector(".degree").value=x.degree;b.querySelector(".college").value=x.college;b.querySelector(".year").value=x.year;b.querySelector(".grade").value=x.grade;b.querySelector(".edetails").value=x.details})}
+if(d.experience?.length){document.getElementById("experience").innerHTML="";d.experience.forEach(x=>{addExperience();let b=[...document.querySelectorAll("#experience .entry")].pop();b.querySelector(".position").value=x.position;b.querySelector(".company").value=x.company;b.querySelector(".duration").value=x.duration;b.querySelector(".workloc").value=x.workloc;b.querySelector(".wdetails").value=x.details})}
+}
+function addEducation(){let b=document.createElement("div");b.className="entry";b.innerHTML=`<button class="remove" onclick="removeBox(this)">×</button><label>Degree / Course</label><input class="degree" placeholder="Degree"><label>College / School</label><input class="college" placeholder="College"><div class="grid2"><div><label>Year</label><input class="year" placeholder="2025"></div><div><label>Grade</label><input class="grade" placeholder="8.5 CGPA"></div></div><label>Details</label><textarea class="edetails"></textarea>`;document.getElementById("education").appendChild(b);update()}
+function addExperience(){let b=document.createElement("div");b.className="entry";b.innerHTML=`<button class="remove" onclick="removeBox(this)">×</button><label>Position</label><input class="position" placeholder="Position"><label>Company</label><input class="company" placeholder="Company"><div class="grid2"><div><label>Duration</label><input class="duration" placeholder="2023 - 2025"></div><div><label>Location</label><input class="workloc" placeholder="Pune"></div></div><label>Description</label><textarea class="wdetails"></textarea>`;document.getElementById("experience").appendChild(b);update()}
+function removeBox(x){x.parentElement.remove();update()}
+function update(){
+let val=id=>document.getElementById(id).value;
+document.getElementById("rName").textContent=val("name")||"Your Name";document.getElementById("rJob").textContent=val("job")||"Professional Title";document.getElementById("rEmail").textContent=val("email")||"email@example.com";document.getElementById("rPhone").textContent=val("phone")||"+91 0000000000";document.getElementById("rLocation").textContent=val("location")||"Location";document.getElementById("rSummary").textContent=val("summary")||"Your professional summary will appear here.";
+let links=[];["linkedin","github","portfolio"].forEach(id=>{if(val(id).trim())links.push(esc(val(id).trim()))});document.getElementById("rLinks").innerHTML=links.join(" • ");
+let edu="";document.querySelectorAll("#education .entry").forEach(b=>{let a=b.querySelector(".degree")?.value||"",c=b.querySelector(".college")?.value||"",y=b.querySelector(".year")?.value||"",g=b.querySelector(".grade")?.value||"",d=b.querySelector(".edetails")?.value||"";if(a||c)edu+=`<div class="ritem"><h3>${esc(a)}</h3><small>${esc(c)}${y?" | "+esc(y):""}${g?" | "+esc(g):""}</small><p>${esc(d)}</p></div>`});document.getElementById("rEducation").innerHTML=edu||"<p>Education details</p>";
+let ex="";document.querySelectorAll("#experience .entry").forEach(b=>{let p=b.querySelector(".position")?.value||"",c=b.querySelector(".company")?.value||"",du=b.querySelector(".duration")?.value||"",lo=b.querySelector(".workloc")?.value||"",d=b.querySelector(".wdetails")?.value||"";if(p||c)ex+=`<div class="ritem"><h3>${esc(p)}</h3><small>${esc(c)}${du?" | "+esc(du):""}${lo?" | "+esc(lo):""}</small><p>${esc(d)}</p></div>`});document.getElementById("rExperience").innerHTML=ex||"<p>Work experience</p>";
+let sk="";val("skills").split(",").forEach(x=>{let z=x.split(":");let n=z[0]?.trim();let pct=Math.max(0,Math.min(100,parseInt(z[1])||70));if(n)sk+=`<div class="skill"><b>${esc(n)}</b><div class="bar"><i style="width:${pct}%"></i></div></div>`});document.getElementById("rSkills").innerHTML=sk;
+document.getElementById("rLanguages").textContent=val("languages")||"Languages";document.getElementById("rCertifications").textContent=val("certifications")||"Certifications";saveData();
+}
+function setTemplate(n,b){document.getElementById("resume").className="resume t"+n;document.querySelectorAll(".templates button").forEach(x=>x.classList.remove("active"));b.classList.add("active");localStorage.setItem("resumeTemplate",n)}
+function restoreTemplate(){let n=parseInt(localStorage.getItem("resumeTemplate")||1);document.getElementById("resume").className="resume t"+n;let bs=document.querySelectorAll(".templates button");bs.forEach(x=>x.classList.remove("active"));bs[n-1]?.classList.add("active")}
+function clearAll(){if(confirm("Clear all saved resume data?")){localStorage.removeItem("advancedResumeData");localStorage.removeItem("resumeTemplate");localStorage.removeItem("resumePhoto");location.reload()}}
+document.getElementById("photo").addEventListener("change",function(){let f=this.files[0];if(!f)return;let r=new FileReader();r.onload=e=>{document.getElementById("photoPreview").src=e.target.result;document.getElementById("photoPreview").style.display="block";document.getElementById("rPhoto").src=e.target.result;document.getElementById("rPhoto").style.display="block";localStorage.setItem("resumePhoto",e.target.result)};r.readAsDataURL(f)});
+function loadPhoto(){let p=localStorage.getItem("resumePhoto");if(p){document.getElementById("photoPreview").src=p;document.getElementById("photoPreview").style.display="block";document.getElementById("rPhoto").src=p;document.getElementById("rPhoto").style.display="block"}}
+function openFull(){let target=document.getElementById("fullTarget");target.innerHTML="";let clone=document.getElementById("resume").cloneNode(true);clone.querySelectorAll(".no-print").forEach(x=>x.remove());target.appendChild(clone);document.getElementById("fullscreen").style.display="block"}
+function closeFull(){document.getElementById("fullscreen").style.display="none"}
+
+function applyDesign(){
+const color=document.getElementById("accent").value;
+const font=document.getElementById("font").value;
+document.documentElement.style.setProperty("--p",color);
+document.getElementById("resume").style.fontFamily=font+",Arial,sans-serif";
+localStorage.setItem("resumeDesign",JSON.stringify({color,font}));
+}
+function updateExtras(){
+let out="";
+document.querySelectorAll(".extraText").forEach(x=>{
+let text=x.value.trim();
+if(text)out+=`<div class="rsec"><h2>${esc(x.dataset.title)}</h2><p>${esc(text).replace(/\n/g,"<br>")}</p></div>`;
+});
+document.getElementById("rExtras").innerHTML=out;
+}
+function exportData(){
+update(); saveData();
+let d=JSON.parse(localStorage.getItem("advancedResumeData")||"{}");
+d.extras=[...document.querySelectorAll(".extraText")].map(x=>({title:x.dataset.title,text:x.value}));
+d.design=JSON.parse(localStorage.getItem("resumeDesign")||"{}");
+let blob=new Blob([JSON.stringify(d,null,2)],{type:"application/json"});
+let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="my-resume-data.json";a.click();URL.revokeObjectURL(a.href);
+}
+document.getElementById("importFile").addEventListener("change",function(){
+let f=this.files[0];if(!f)return;let r=new FileReader();
+r.onload=e=>{try{
+let d=JSON.parse(e.target.result);localStorage.setItem("advancedResumeData",JSON.stringify(d));
+if(d.design)localStorage.setItem("resumeDesign",JSON.stringify(d.design));
+location.reload();
+}catch(err){alert("Invalid JSON file.")}};
+r.readAsText(f);
+});
+function restoreDesign(){
+let d=JSON.parse(localStorage.getItem("resumeDesign")||"{}");
+if(d.color)document.getElementById("accent").value=d.color;
+if(d.font)document.getElementById("font").value=d.font;
+applyDesign();
+}
+
+document.addEventListener("input",()=>{update();updateExtras();applyDesign()});
+document.getElementById("accent").addEventListener("input",applyDesign);
+document.getElementById("font").addEventListener("change",applyDesign);
+loadData();loadPhoto();restoreTemplate();restoreDesign();update();updateExtras();
+
+</script>
+</body>
+</html>
